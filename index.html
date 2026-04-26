@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter for You</title>
+    <style>
+        /* Base Styles */
+        body {
+            background-color: #d1d1d1; /* A slightly darker desk-like background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+            color: #2c3e50;
+            overflow: hidden;
+        }
+
+        #container {
+            width: 90%;
+            max-width: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The Heart Button */
+        #heartBtn {
+            font-size: 60px;
+            color: #a94442;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
+            animation: heartbeat 1.5s infinite;
+            user-select: none;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        #heartBtn:hover {
+            transform: scale(1.3);
+            color: #d9534f;
+        }
+
+        /* The Paper Aesthetic */
+        #letterPaper {
+            display: none;
+            background: #fffef0; /* Paper ivory color */
+            padding: 50px 40px;
+            min-height: 450px;
+            box-shadow: 5px 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            border-radius: 2px;
+            /* Creates the lined paper effect */
+            background-image: linear-gradient(#e1e1e1 1px, transparent 1px);
+            background-size: 100% 2em; 
+            line-height: 2em;
+            opacity: 0;
+            transform: translateY(30px) rotate(-1deg);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+
+        #letterPaper.show {
+            opacity: 1;
+            transform: translateY(0) rotate(0deg);
+        }
+
+        /* The Red Margin Line */
+        #letterPaper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50px;
+            width: 2px;
+            height: 100%;
+            background: rgba(255, 0, 0, 0.15);
+        }
+
+        #typedText {
+            white-space: pre-wrap;
+            position: relative;
+            z-index: 2;
+            font-weight: bold;
+        }
+
+        .flower {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 35px;
+            opacity: 0.2;
+            filter: grayscale(1);
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 480px) {
+            #letterPaper {
+                padding: 40px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <div id="heartBtn" onclick="openLetter()" title="Open me">❤</div>
+
+    <div id="letterPaper" id="paper">
+        <div id="typedText"></div>
+        <div class="flower">❀</div>
+    </div>
+</div>
+
+<script>
+    // The message that will type out
+    const message = `i hope you read this, even if it's too late.\n\nI don't even know if you'll ever read this.\nBut if you do... I just want you to know, I still think about you sometimes.\n\nWe both tried. We both cared. But the universe just never gave us enough space to become "us."\n\nI just wonder... if we had met at a different point in life, would the ending have been different?\n\nAnyway, I hope you're doing okay, even though we're not in each other's lives anymore.`;
+
+    function openLetter() {
+        const heart = document.getElementById("heartBtn");
+        const paper = document.getElementById("letterPaper");
+        const typedText = document.getElementById("typedText");
+
+        // 1. Fade out the heart
+        heart.style.opacity = "0";
+        heart.style.pointerEvents = "none";
+        
+        setTimeout(() => {
+            heart.style.display = "none";
+            
+            // 2. Show the paper
+            paper.style.display = "block";
+            
+            // Trigger animation frame for transition
+            setTimeout(() => {
+                paper.classList.add("show");
+                
+                // 3. Start typing after paper is settled
+                setTimeout(startTyping, 1000);
+            }, 100);
+        }, 600);
+
+        function startTyping() {
+            let i = 0;
+            function typeWriter() {
+                if (i < message.length) {
+                    typedText.innerHTML += message.charAt(i);
+                    i++;
+                    // Randomized typing speed for a more "human" feel
+                    let speed = Math.floor(Math.random() * (70 - 30 + 1)) + 30;
+                    setTimeout(typeWriter, speed); 
+                }
+            }
+            typeWriter();
+        }
+    }
+</script>
+
+</body>
+</html>
